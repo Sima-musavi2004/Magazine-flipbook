@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Digital Magazine</title>
+
+  <!-- StPageFlip library -->
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+
+  <style>
+
+.stf__parent {
+  background: transparent;
+}
+
+.magazine-page {
+  width: 420px;
+  height: 594px;
+  background: white;
+  overflow: hidden;
+}
+
+.magazine-page img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.book-stage {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 20px;
+}
+
+.book-stage::after {
+  content: "";
+  position: absolute;
+
+  left: 5%;
+  right: 5%;
+  bottom: 10px;
+
+  height: 22px;
+
+  background: rgba(30, 28, 24, 0.28);
+  filter: blur(17px);
+  border-radius: 50%;
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+#book {
+  position: relative;
+  z-index: 1;
+}
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #e9e8e3;
+      color: #252522;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .reader {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .header {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: #77766f;
+    }
+
+    #book {
+      margin: 0 auto;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    button {
+      width: 42px;
+      height: 42px;
+      border: 1px solid #aaa9a2;
+      border-radius: 50%;
+      background: transparent;
+      color: #252522;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.2s ease;
+    }
+
+    button:hover {
+      background: #252522;
+      color: white;
+      border-color: #252522;
+    }
+
+    button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    #page-counter {
+      font-size: 12px;
+      color: #77766f;
+      min-width: 75px;
+      text-align: center;
+    }
+
+    .footer {
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: #77766f;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 25px 10px;
+      }
+
+      .header {
+        padding: 0 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="reader">
+
+    <header class="header">
+      <span>ESPAÑOLIDAD VOL. 04</span>
+      <span>SIMA MOUSAVI</span>
+      
+    </header>
+
+    <div class="book-stage">
+  <div id="book"></div>
+            </div>
+
+    <nav class="controls">
+      <button id="previous" aria-label="Previous page">
+        ←
+      </button>
+
+      <span id="page-counter">Loading...</span>
+
+      <button id="next" aria-label="Next page">
+        →
+      </button>
+    </nav>
+
+    <footer class="footer">
+      CLICK OR DRAG THE PAGE TO TURN
+    </footer>
+
+  </main>
+
+  <script>
+   
+
+const bookElement = document.getElementById("book");
+
+const pages = [
+  { image: "./pages/españolidad N4 .png", cover: true },
+  { image: "./pages/españolidad N4 2.png" },
+  { image: "./pages/españolidad N4 3.png" },
+  { image: "./pages/españolidad N4 4.png" },
+  { image: "./pages/españolidad N4 5.png",},
+  { image: "./pages/españolidad N4 6.png",},
+  { image: "./pages/españolidad N4 7.png",},
+  { image: "./pages/españolidad N4 8.png",},
+  { image: "./pages/españolidad N4 9.png",},
+  { image: "./pages/españolidad N4 10.png",},
+  { image: "./pages/españolidad N4 11.png",},
+  { image: "./pages/españolidad N4 12.png",},
+  { image: "./pages/españolidad N4 13.png",},
+  { image: "./pages/españolidad N4 14.png",},
+  { image: "./pages/españolidad N4 15.png",},
+  { image: "./pages/españolidad N4 16.png",},
+  { image: "./pages/españolidad N4 17.png",},
+  { image: "./pages/españolidad N4 18.png",},
+  { image: "./pages/españolidad N4 19.png",},
+  { image: "./pages/españolidad N4 20.png",},
+  { image: "./pages/españolidad N4 21.png",},
+  { image: "./pages/españolidad N4 22.png",},
+  { image: "./pages/españolidad N4 23.png",},
+  { image: "./pages/españolidad N4 24.png",},
+  { image: "./pages/españolidad N4 25.png",},
+  { image: "./pages/españolidad N4 26.png",},
+  { image: "./pages/españolidad N4 27.png",},
+  { image: "./pages/españolidad N4 28.png",},
+  { image: "./pages/españolidad N4 29.png",},
+  { image: "./pages/españolidad N4 30.png",},
+  { image: "./pages/españolidad N4 31.png",},
+  { image: "./pages/españolidad N4 32.png",},
+  { image: "./pages/españolidad N4 33.png",},
+    { image: "./pages/españolidad N4 34.png" , cover: true }, 
+  
+];
+
+// Create the HTML pages
+bookElement.innerHTML = "";
+
+pages.forEach((page) => {
+  const pageElement = document.createElement("div");
+
+  pageElement.className = "magazine-page";
+
+  if (page.cover) {
+    pageElement.dataset.density = "hard";
+  }
+
+  const image = document.createElement("img");
+  image.src = page.image;
+  image.alt = "Magazine page";
+  
+  pageElement.appendChild(image);
+  bookElement.appendChild(pageElement);
+});
+
+// Initialize the book
+const pageFlip = new St.PageFlip(bookElement, {
+  width: 420,
+  height: 594,
+  size: "fixed",
+  startPage: 0,
+
+  drawShadow: true,
+  maxShadowOpacity: 0.35,
+  flippingTime: 900,
+
+  usePortrait: false,
+  showCover: true,
+
+  autoSize: true,
+  mobileScrollSupport: false
+});
+
+// Controls
+const counter = document.getElementById("page-counter");
+const previous = document.getElementById("previous");
+const next = document.getElementById("next");
+
+function updateControls(index = 0) {
+  counter.textContent = `Page ${index + 1} / ${pages.length}`;
+
+  previous.disabled = index === 0;
+  next.disabled = index >= pages.length - 1;
+}
+
+// Events
+pageFlip.on("init", (event) => {
+  updateControls(event.data.page);
+});
+
+pageFlip.on("flip", (event) => {
+  updateControls(event.data);
+});
+
+// Load HTML pages
+pageFlip.loadFromHTML(
+  bookElement.querySelectorAll(".magazine-page")
+);
+
+// Navigation
+next.addEventListener("click", () => {
+  pageFlip.flipNext("top");
+});
+
+previous.addEventListener("click", () => {
+  pageFlip.flipPrev("top");
+});
+
+  </script>
+
+</body>
+</html>
